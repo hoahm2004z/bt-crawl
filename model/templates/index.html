@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán Giá xe Ô tô</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f8f9fa; color: #212529; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { background-color: #ffffff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); width: 100%; max-width: 550px; }
+        h1 { text-align: center; color: #343a40; margin-bottom: 25px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #495057; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+        input:focus, select:focus { border-color: #80bdff; outline: 0; box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); }
+        button { width: 100%; padding: 14px; background-color: #007bff; color: white; border: none; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; margin-top: 10px; }
+        button:hover { background-color: #0056b3; }
+        .results { margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px; }
+        .results h2 { text-align: center; margin-top: 0; color: #495057; }
+        .prediction-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e9ecef; }
+        .prediction-item:last-child { border-bottom: none; }
+        .prediction-item h3 { margin: 0; font-size: 1.1em; color: #343a40; }
+        .prediction-item p { margin: 0; font-size: 1.2em; font-weight: bold; color: #28a745; }
+        .error { color: #dc3545; font-weight: bold; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dự đoán Giá Xe</h1>
+        <form action="/" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="so_km">Số KM đã đi:</label>
+                    <input type="number" id="so_km" name="so_km" placeholder="Ví dụ: 50000" required>
+                </div>
+                <div class="form-group">
+                    <label for="dung_tich_dong_co">Dung tích (chấm):</label>
+                    <input type="number" id="dung_tich_dong_co" name="dung_tich_dong_co" step="0.1" placeholder="Ví dụ: 1.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="so_cho">Số chỗ ngồi:</label>
+                    <input type="number" id="so_cho" name="so_cho" placeholder="Ví dụ: 5" required>
+                </div>
+                <div class="form-group">
+                    <label for="tuoi_xe">Tuổi xe (năm):</label>
+                    <input type="number" id="tuoi_xe" name="tuoi_xe" placeholder="Ví dụ: 3" required>
+                </div>
+                <div class="form-group">
+                    <label for="tinh_trang_Xe_moi">Tình trạng:</label>
+                    <select id="tinh_trang_Xe_moi" name="tinh_trang_Xe_moi">
+                        <option value="0">Xe cũ</option>
+                        <option value="1">Xe mới</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dong_co_Xang">Động cơ:</label>
+                    <select id="dong_co_Xang" name="dong_co_Xang">
+                        <option value="1">Xăng</option>
+                        <option value="0">Dầu/Khác</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="hop_so_So_tu_dong">Hộp số:</label>
+                    <select id="hop_so_So_tu_dong" name="hop_so_So_tu_dong">
+                        <option value="1">Số tự động</option>
+                        <option value="0">Số sàn/Khác</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit">Dự đoán</button>
+        </form>
+
+        {% if predictions %}
+            <div class="results">
+                <h2>Kết quả dự đoán</h2>
+                {% if predictions.error %}
+                    <p class="error">{{ predictions.error }}</p>
+                {% else %}
+                    <div class="prediction-item">
+                        <h3>Linear Regression:</h3>
+                        <p>{{ predictions['Linear Regression'] }}</p>
+                    </div>
+                    <div class="prediction-item">
+                        <h3>Random Forest:</h3>
+                        <p>{{ predictions['Random Forest'] }}</p>
+                    </div>
+                    <div class="prediction-item">
+                        <h3>XGBoost:</h3>
+                        <p>{{ predictions['XGBoost'] }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
